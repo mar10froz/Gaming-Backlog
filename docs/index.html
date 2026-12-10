@@ -2,19 +2,19 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Gaming history and backlog</title>
 <meta name="claude:search" content="A personal video game tracker with a reorderable backlog queue and a play history of finished games by year, platform and hours played. Filter by year or console, see hours per year as stacked bars, and add cover art to each game card. Like a game shelf or a Backloggd-style log.">
-<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#141019"><link rel="apple-touch-icon" href="icons/icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#cfcac1"><link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Silkscreen&display=swap" rel="stylesheet">
 <style>
-/* VOICE: personal, a bit of swagger, tidy like a collector's shelf
-   IDEA: a shelf of game cases; the backlog is the stack on the coffee table
-   PICTURE: hours-per-year stacked bars over a grid of box-art cards
-   COLOUR and TYPE: ink plum ground, platform colours (PS blue, Switch red, Switch 2 teal), coral accent; Sora + Inter
-   LAYOUT: top bar with tabs, stats + chart band, filter chips, card grid; backlog is one column queue */
+/* VOICE: personal, playful, a toy you keep in your pocket
+   IDEA: a handheld console: warm grey shell, 4-tone green LCD panels, plum A/B buttons
+   PICTURE: hours-per-year bars on an LCD screen over a grid of box-art cards
+   COLOUR and TYPE: shell #cfcac1, LCD #9bbc0f/#0f380f, ink-blue #2b2a63, plum #8b1e5a; Silkscreen + Inter
+   LAYOUT: top bar with tabs, stats + chart screens, one filter, card grid; backlog is one column queue */
 :root{color-scheme:light dark;--bg:light-dark(#f6f3f8,#141019);--card:light-dark(#fff,#1f1a27);--ink:light-dark(#1b1622,#efe9f5);--mute:light-dark(#6d6577,#a59cb2);--line:light-dark(#e3dce9,#2f2838);--acc:#ff5a4e;--ps4:#2f6fdb;--ps5:#6b8cff;--sw:#e4002b;--sw2:#11a39a;--oth:#9a7bd1}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,.num{font-family:Sora,Inter,sans-serif}
+h1,h2,.num{font-family:var(--hf,Sora),Inter,sans-serif}
 button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:3px solid var(--acc);outline-offset:2px}
@@ -63,7 +63,7 @@ main{max-width:1280px;margin:0 auto;padding:18px max(4vw,16px) calc(60px + env(s
 .g:hover{transform:translateY(-3px)}
 .cov{aspect-ratio:3/4;position:relative;background:linear-gradient(160deg,var(--c),color-mix(in srgb,var(--c) 45%,#000));display:flex;align-items:flex-end;padding:10px;color:#fff;overflow:hidden}
 .cov img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cov b{font-family:Sora,sans-serif;font-size:17px;line-height:1.1;position:relative;text-shadow:0 1px 8px rgba(0,0,0,.35)}
+.cov b{font-family:var(--hf,Sora),sans-serif;font-size:17px;line-height:1.1;position:relative;text-shadow:0 1px 8px rgba(0,0,0,.35)}
 .cov .tag{position:absolute;top:8px;left:8px;background:rgba(0,0,0,.45);color:#fff;font-size:12px;padding:2px 8px;border-radius:999px;font-weight:600}
 .meta{padding:8px 10px 10px}
 .meta .tt{font-weight:600;font-size:15px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
@@ -74,7 +74,7 @@ main{max-width:1280px;margin:0 auto;padding:18px max(4vw,16px) calc(60px + env(s
 .q{display:grid;grid-template-columns:32px 56px minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
 .q.drag{opacity:.4}.q.over{border-color:var(--acc);box-shadow:0 0 0 2px var(--acc)}
 .q:first-child{border-color:var(--acc)}
-.q .n{font-family:Sora;font-weight:800;font-size:20px;text-align:center;color:var(--mute)}
+.q .n{font-family:var(--hf,Sora);font-weight:800;font-size:20px;text-align:center;color:var(--mute)}
 .q:first-child .n{color:var(--acc)}
 .q .cov{aspect-ratio:3/4;border-radius:6px;padding:4px}.q .cov b{font-size:10px}
 .q .tt{font-weight:600}.q .sub{color:var(--mute);font-size:14px}
@@ -102,6 +102,51 @@ dialog input,dialog select{width:100%}
 [hidden]{display:none!important}
 @media(max-width:600px){.q{grid-template-columns:24px 44px minmax(0,1fr)}.q .acts{grid-column:1/-1;justify-content:flex-start}.grid{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}.bars{height:150px}.col .v{font-size:11px}}
 @media(prefers-reduced-motion:reduce){.g{transition:none}.g:hover{transform:none}}
+/* handheld theme: every colour comes from the colourway variables below */
+body{color-scheme:light;
+ --shell:#cfcac1;--shell2:#b9b3a8;--shell3:#8f897e;--field:#e7e3da;--fieldsh:#a9a398;--bezel:#5b5a66;
+ --scr:#9bbc0f;--scrline:#8bac0f;--ink:#0f380f;--mute:#306230;
+ --brand:#2b2a63;--text2:#5a5650;--acc:#8b1e5a;--accd:#4a0f30;--acctext:#fff;
+ --c1:#0f380f;--c2:#306230;--c3:#8b1e5a;--c4:#2b2a63;
+ --bg:var(--shell);--card:var(--scr);--line:var(--ink);--hf:Silkscreen,monospace;font-family:Inter,sans-serif;background:var(--shell)}
+body.cw-grape{--shell:#6a5a9e;--shell2:#584a88;--shell3:#43386b;--field:#ece8f6;--fieldsh:#43386b;--bezel:#2c2447;--scr:#c9d3c2;--scrline:#b5c0ad;--ink:#1d2a1a;--mute:#4a5945;--brand:#fff6d6;--text2:#e3dcf7;--acc:#f2b632;--accd:#a8740f;--acctext:#2c2447;--c1:#1d2a1a;--c2:#5d7357;--c3:#c2410c;--c4:#6a5a9e}
+body.cw-ice{--shell:#eef0f2;--shell2:#dde1e6;--shell3:#b9c0c8;--field:#ffffff;--fieldsh:#c9cfd6;--bezel:#1f2a36;--scr:#bfe3ec;--scrline:#a6d3de;--ink:#0b2a3a;--mute:#2f5868;--brand:#0b2a3a;--text2:#566270;--acc:#e0393e;--accd:#99191d;--acctext:#fff;--c1:#0b2a3a;--c2:#3c7f94;--c3:#e0393e;--c4:#7a5bd1}
+body.cw-teal{--shell:#1f9e9a;--shell2:#18837f;--shell3:#0f5f5c;--field:#e9f6f4;--fieldsh:#0f5f5c;--bezel:#163b3a;--scr:#f2df8c;--scrline:#e3cc6c;--ink:#3b2a04;--mute:#6e5512;--brand:#ffffff;--text2:#d9f2ef;--acc:#ff6b4a;--accd:#b33a1f;--acctext:#fff;--c1:#3b2a04;--c2:#9a7a1d;--c3:#d9480f;--c4:#1f9e9a}
+header h1{font-weight:400;color:var(--brand);letter-spacing:1px}
+.tabs{background:var(--shell2);border:0;box-shadow:inset 0 2px 4px #0003}
+.tabs a{color:var(--brand);font-family:var(--hf);font-size:14px}
+.tabs a[aria-current=page]{background:var(--acc);color:var(--acctext);box-shadow:0 3px 0 var(--accd)}
+.stat,.chart,.q,.fpanel,dialog{background:var(--scr);color:var(--ink);border:10px solid var(--bezel);border-radius:10px 10px 34px 10px;box-shadow:inset 0 0 0 2px var(--scrline)}
+.stat small,.col .v,.legend,.q .sub{color:var(--mute)}
+.stat .num{font-weight:400;font-size:clamp(22px,3vw,30px)}
+.chart h2,.yr h2{font-weight:400}
+.chart{--ps4:var(--c1);--ps5:var(--c2);--sw:var(--c3);--sw2:var(--c4)}
+.g{background:var(--field);border:0;border-radius:6px;box-shadow:0 3px 0 var(--fieldsh)}
+.g:hover{transform:translateY(-3px);box-shadow:0 6px 0 var(--fieldsh)}
+.meta .tt{color:#1d1c3f}.meta .hh{color:#5a5650}
+.cov .tag{background:var(--bezel);border-radius:3px}
+.yr{border-bottom:3px solid var(--brand)}.yr h2{color:var(--brand)}.yr span{color:var(--text2)}
+.btn{background:var(--acc);color:var(--acctext);border-radius:999px;box-shadow:0 3px 0 var(--accd);font-family:var(--hf);font-weight:400;font-size:13px}
+.btn.ghost{background:var(--shell2);color:var(--brand);box-shadow:0 3px 0 var(--shell3);border:0}
+.fbtn,.search,.add input,.add select,dialog input,dialog select{background:var(--field);border:0;box-shadow:inset 0 2px 3px #0002;color:#1d1c3f}
+.fbtn span{color:#5a5650}
+.chip{background:var(--bezel);color:#fff;border:0}
+.opts label{border:2px solid var(--line)}
+.opts label:has(input:checked){border-color:var(--ink);background:color-mix(in srgb,var(--ink) 12%,transparent)}
+.q .n{font-family:var(--hf);font-weight:400;color:var(--mute)}.q:first-child{border-color:var(--bezel)}.q:first-child .n{color:var(--acc)}
+.q .tt{color:var(--ink)}.upnext{color:var(--acc);font-family:var(--hf);font-size:11px}
+.lnk{color:var(--acc)}
+.ib{border:2px solid var(--line);color:var(--ink);background:transparent}
+.handle{color:var(--ink)}
+.empty{border-color:var(--shell3);color:var(--text2)}
+.note,.foot{color:var(--text2)}.foot{border-top-color:var(--shell3)}
+.foot .ib{border-color:var(--text2);color:var(--brand)}
+dialog h2{font-weight:400;font-size:18px}dialog label{color:var(--mute)}
+dialog::backdrop{background:rgba(20,20,40,.55)}
+.drop{border-color:var(--line)}
+.fh{color:var(--ink)}
+.toast{background:var(--bezel);color:#fff}
+:focus-visible{outline-color:var(--acc)}
 </style></head><body>
 <header><h1>My games</h1>
 <nav class="tabs"><a href="#history" id="tH">History</a><a href="#backlog" id="tB">Backlog</a></nav></header>
