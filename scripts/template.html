@@ -2,6 +2,7 @@
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Gaming history and backlog</title>
 <meta name="claude:search" content="A personal video game tracker with a reorderable backlog queue and a play history of finished games by year, platform and hours played. Filter by year or console, see hours per year as stacked bars, and add cover art to each game card. Like a game shelf or a Backloggd-style log.">
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#141019"><link rel="apple-touch-icon" href="icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Sora:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: personal, a bit of swagger, tidy like a collector's shelf
@@ -95,6 +96,7 @@ dialog input,dialog select{width:100%}
 .drop.hot{border-color:var(--acc)}
 .dacts{display:flex;justify-content:space-between;gap:8px;margin-top:18px;flex-wrap:wrap}
 .note{font-size:14px;color:var(--mute);margin-top:8px}
+.foot{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:40px;padding-top:16px;border-top:1px solid var(--line);color:var(--mute);font-size:14px}
 .toast{position:fixed;left:50%;bottom:18px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:10px;font-size:14px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:9}
 .toast.on{opacity:1}
 [hidden]{display:none!important}
@@ -121,6 +123,7 @@ dialog input,dialog select{width:100%}
  <p class="note" style="margin:-6px 0 14px">Drag the handle or use the arrows to reorder. The top game is up next.</p>
  <ol class="queue" id="queue"></ol>
 </section>
+<footer class="foot"><span>Your data is saved on this device.</span><button class="ib" id="bkOut" type="button">Download backup</button><label class="ib" for="bkIn" style="display:inline-flex;align-items:center;cursor:pointer">Restore backup</label><input type="file" id="bkIn" accept="application/json,.json" hidden></footer>
 </main>
 <dialog id="dlg"><form id="dform" method="dialog">
  <h2 id="dtitle">Edit game</h2>
@@ -148,7 +151,8 @@ const toast=m=>{const t=$('toast');t.textContent=m;t.classList.add('on');clearTi
 const safeUrl=u=>typeof u==='string'&&(/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+\/=]+$/.test(u)||/^https:\/\//.test(u)||/^\/_blob\/[\w-]+$/.test(u)||/^covers\/[\w.-]+$/.test(u))?u:'';
 const cov=(g,tag)=>{const u=safeUrl(g.cover);return `<div class="cov" style="--c:${pc(g.p)}">${tag?`<span class="tag">${esc(g.p)}</span>`:''}${u?`<img src="${esc(u)}" alt="" loading="lazy">`:`<b>${esc(g.t)}</b>`}</div>`};
 const uid=()=>Math.random().toString(36).slice(2,9);
-const NATIVE=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
+const HOSTED=/\.github\.io$/.test(location.hostname);
+const NATIVE=HOSTED||!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
 try{const l=localStorage.getItem('gt-state');if(l){const x=JSON.parse(l);if(x&&Array.isArray(x.games)&&(NATIVE||x.saved>(S.saved||0)))S=x}}catch(e){}
 function save(){
   S.saved=Date.now();
@@ -290,6 +294,10 @@ $('dform').onsubmit=e=>{
 };
 /* ---------- routing ---------- */
 function render(){const b=location.hash==='#backlog';$('vB').hidden=!b;$('vH').hidden=b;$('tB').toggleAttribute('aria-current',b);$('tH').toggleAttribute('aria-current',!b);if(b){$('tB').setAttribute('aria-current','page')}else{$('tH').setAttribute('aria-current','page')}b?renderB():renderH()}
+$('bkOut').onclick=()=>{const b=new Blob([JSON.stringify(S,null,1)],{type:'application/json'}),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download='my-games-backup-'+new Date().toLocaleDateString('en-CA')+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000)};
+$('bkIn').onchange=async e=>{const f=e.target.files[0];if(!f)return;try{const x=JSON.parse(await f.text());if(!Array.isArray(x.games)||!Array.isArray(x.backlog))throw 0;S=x;save();render();toast('Backup restored')}catch(_){toast('That file is not a My Games backup')}e.target.value=''};
+$('vH').closest('main').querySelector('.foot').hidden=!NATIVE;
+if(HOSTED&&'serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(()=>{})}
 addEventListener('hashchange',render);render();
 if(typeof claude!=='undefined'&&claude.use){claude.use('artifact').then(a=>{art=a}).catch(()=>{});claude.use('assets').then(a=>{assets=a}).catch(()=>{})}
 }
