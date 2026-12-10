@@ -1,0 +1,8 @@
+{
+  "appId": "com.mar10froz.mygames",
+  "appName": "My Games",
+  "webDir": "www",
+  "android": {
+    "backgroundColor": "#141019"
+  }
+}

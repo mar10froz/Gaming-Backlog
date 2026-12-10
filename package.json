@@ -1,0 +1,17 @@
+{
+  "name": "my-games",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Gaming history and backlog tracker, packaged as an Android app with Capacitor",
+  "scripts": {
+    "build:web": "python3 scripts/build_web.py",
+    "sync": "npx cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "8.6.3",
+    "@capacitor/core": "8.6.3"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "8.6.3"
+  }
+}
